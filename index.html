@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Film Editing</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pipe"></span>
+      <h1 class="brand-title">FILM EDITING</h1>
+      <span class="pipe"></span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Left Sidebar -->
+    <aside class="leftbar">
+      <nav class="tabs">
+        <button class="tab active" data-tab="uploads">Uploads</button>
+        <button class="tab" data-tab="transitions">Transitions</button>
+        <button class="tab" data-tab="aichat">AI Chat</button>
+      </nav>
+
+      <!-- Uploads pane -->
+      <section class="pane show" id="pane-uploads">
+        <p class="upload-title">Upload to start editing!</p>
+        <label class="upload-btn">
+          <input id="file-input" type="file" accept="video/*" />
+          <span class="upload-inner">
+            <!-- upload icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v4h16v-4"/>
+            </svg>
+            <span>Choose video</span>
+          </span>
+        </label>
+
+        
+        
+      </section>
+
+      <!-- Transitions pane -->
+      <section class="pane" id="pane-transitions">
+        <div style="height:12px;"></div>
+        <div class="grid">
+          <button class="tile selected" data-effect="none">
+            <span class="thumb diag"></span>
+            <span class="tlabel">None</span>
+          </button>
+          <button class="tile" data-effect="fade">
+            <span class="thumb block2"></span>
+            <span class="tlabel">Dissolve</span>
+          </button>
+          <button class="tile" data-effect="slide">
+            <span class="thumb slide"></span>
+            <span class="tlabel">Slide</span>
+          </button>
+          <button class="tile" data-effect="circle">
+            <span class="thumb circle"></span>
+            <span class="tlabel">Circle Wipe</span>
+          </button>
+          <button class="tile" data-effect="colorwipe">
+            <span class="thumb bars"></span>
+            <span class="tlabel">Colour Wipe</span>
+          </button>
+          <button class="tile" data-effect="linewipe">
+            <span class="thumb arrow"></span>
+            <span class="tlabel">Line Wipe</span>
+          </button>
+          <button class="tile" data-effect="matchmove">
+            <span class="thumb zig"></span>
+            <span class="tlabel">Match & Move</span>
+          </button>
+          <button class="tile" data-effect="flow">
+            <span class="thumb streak"></span>
+            <span class="tlabel">Flow</span>
+          </button>
+          <button class="tile" data-effect="stack">
+            <span class="thumb block"></span>
+            <span class="tlabel">Stack</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- AI Chat pane -->
+      <section class="pane" id="pane-aichat">
+        <div class="ai-panel">
+          <h3>AI SUGGESTIONS</h3>
+          <div class="ai-log" id="ai-log"></div>
+          <div class="ai-compose">
+            <input id="ai-input" type="text" placeholder="Describe the edit you want..." />
+            <button id="ai-send">Send</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Editor -->
+    <main class="stage">
+      <div class="frame">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner br"></div>
+        <div class="frame-corner bl"></div>
+
+        <video id="viewer" playsinline></video>
+
+        <button id="fs-btn" class="fs-btn" aria-label="Fullscreen">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3m12 5v-5h-2v3h-3v2h5M7 5h3V3H5v5h2V5m10 0h3v3h2V3h-5v2Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Timeline ruler & scrubber -->
+      <div class="ruler">
+        <div class="scale">
+          <span>0s</span>
+          <span>10s</span>
+          <span>20s</span>
+          <span>30s</span>
+          <span>40s</span>
+          <span>50s</span>
+        </div>
+        <div class="midtime">
+          <span>0:00s</span>
+          <button id="play-toggle" class="play-toggle" aria-label="Play/Pause">
+            <svg id="play-icon" width="22" height="22" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pause-icon" width="22" height="22" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+            </svg>
+          </button>
+          <span>10:00s</span>
+        </div>
+      </div>
+
+      <div class="scrub">
+        <input id="scrubber" type="range" min="0" max="1000" value="0" />
+      </div>
+
+      <!-- Transport controls -->
+      <div class="transport">
+        <button class="btn" id="rew">⏪ 5s</button>
+        <button class="btn" id="fwd">⏩ 5s</button>
+        <button class="btn" id="ffwd">⏭ 15s</button>
+        <button class="btn accent" id="apply">Submit</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>&copy; 2025 — AI Film Editing</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
